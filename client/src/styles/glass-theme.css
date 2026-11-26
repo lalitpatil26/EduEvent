@@ -1,0 +1,191 @@
+/* =========================================================================
+   GLASS THEME - BACKGROUND & TOKENS
+   ========================================================================= */
+
+/* Page Backgrounds */
+body {
+  background-color: var(--bg-page);
+  background-attachment: scroll;
+  transition: background-color 0.25s ease;
+}
+
+/* Background gradients for landing, auth, and main pages */
+body.landing-page,
+body.auth-page {
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(37,99,235,0.06), transparent 42%),
+    radial-gradient(circle at 88% 20%, rgba(241,245,249,0.6), transparent 45%),
+    radial-gradient(circle at 50% 95%, rgba(226,232,240,0.4), transparent 50%);
+}
+
+[data-theme="dark"] body.landing-page,
+[data-theme="dark"] body.auth-page {
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(59,130,246,0.12), transparent 42%),
+    radial-gradient(circle at 88% 85%, rgba(51,65,85,0.25), transparent 45%);
+}
+
+/* Background for main content pages */
+body.main-page {
+  background-color: var(--bg-page);
+  background-image: none;
+}
+
+/* ========================================================================== */
+   LIGHT THEME GLASS TOKENS
+/* ========================================================================== */
+
+/* Light theme glass variables */
+:root {
+  /* Base glass */
+  --glass-light-bg: rgba(255,255,255,0.55);
+  --glass-light-bg-strong: rgba(255,255,255,0.78);
+  --glass-light-border: rgba(255,255,255,0.75);
+  --glass-light-shadow: 0 8px 32px rgba(42,42,42,0.10);
+  --glass-light-highlight: linear-gradient(135deg, rgba(255,255,255,0.7), rgba(255,255,255,0) 60%);
+
+  /* Dark theme glass variables */
+  --glass-dark-bg: rgba(255,255,255,0.06);
+  --glass-dark-bg-strong: rgba(255,255,255,0.10);
+  --glass-dark-border: rgba(192,192,192,0.18);
+  --glass-dark-shadow: 0 8px 32px rgba(0,0,0,0.45);
+  --glass-dark-highlight: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0) 60%);
+}
+
+/* ========================================================================== */
+   UTILITY CLASSES FOR GLASS
+/* ========================================================================== */
+
+/* Base glass utility classes */
+.glass-light {
+  background: var(--glass-light-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-light-border);
+  box-shadow: var(--glass-light-shadow);
+  border-radius: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-light::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--glass-light-highlight);
+  opacity: 0.7;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.glass-dark {
+  background: var(--glass-dark-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-dark-border);
+  box-shadow: var(--glass-dark-shadow);
+  border-radius: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-dark::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--glass-dark-highlight);
+  opacity: 0.7;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ========================================================================== */
+   TEXTURE & SURFACE CLASSES
+/* ========================================================================== */
+
+/* Texture background for subtle patterns */
+.texture-subtle {
+  position: relative;
+}
+
+.texture-subtle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ========================================================================== */
+   RESPONSIVE BLUR LEVELS
+/* ========================================================================== */
+
+@media (max-width: 640px) {
+  :root,
+  [data-theme="dark"] {
+    --glass-blur: blur(8px) saturate(160%);
+  }
+}
+
+/* ========================================================================== */
+   REDUCED MOTION & PREFERENCES
+/* ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ========================================================================== */
+   ACCESSIBILITY
+/* ========================================================================== */
+
+/* Ensure minimum contrast ratios for text on glass backgrounds */
+.glass-light .text-primary,
+.glass-light h1,
+.glass-light h2,
+.glass-light h3,
+.glass-light h4,
+.glass-light h5,
+.glass-light h6 {
+  color: var(--text-primary);
+}
+
+.glass-light .text-secondary {
+  color: var(--text-secondary);
+}
+
+.glass-dark .text-primary,
+.glass-dark h1,
+.glass-dark h2,
+.glass-dark h3,
+.glass-dark h4,
+.glass-dark h5,
+.glass-dark h6 {
+  color: var(--text-primary);
+}
+
+.glass-dark .text-secondary {
+  color: var(--text-secondary);
+}
+
+/* ========================================================================== */
+   BACKDROP FILTER FALLBACK
+/* ========================================================================== */
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-light,
+  .glass-dark {
+    background-color: var(--bg-card);
+  }
+}

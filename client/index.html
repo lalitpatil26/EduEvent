@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Student Event Management Portal - Discover, register and attend college events seamlessly." />
+    <meta name="theme-color" content="#2A2A2A" />
+    <title>EduEvents – Student Event Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('app-theme');
+          var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.add('light');
+          }
+        } catch(e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <div id="initial-splash-fallback" style="position: fixed; inset: 0; z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: var(--bg-page, #F8FAFC); transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1); padding-bottom: 5vh; font-family: Inter, -apple-system, sans-serif;">
+        <div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" style="display: block; margin-bottom: 20px;">
+            <rect x="8" y="14" width="48" height="42" rx="10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-primary, #0F172A); opacity: 0.9;" />
+            <line x1="8" y1="26" x2="56" y2="26" stroke="currentColor" stroke-width="3" stroke-linecap="round" style="color: var(--text-primary, #0F172A); opacity: 0.9;" />
+            <line x1="20" y1="8" x2="20" y2="16" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" style="color: var(--text-primary, #0F172A); opacity: 0.9;" />
+            <line x1="44" y1="8" x2="44" y2="16" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" style="color: var(--text-primary, #0F172A); opacity: 0.9;" />
+            <circle cx="32" cy="40" r="3.5" fill="var(--accent, #2563EB)" />
+          </svg>
+          <div style="font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 24px;">
+            <span style="color: var(--text-primary, #0F172A);">Edu</span><span style="color: var(--accent, #2563EB);">Events</span>
+          </div>
+          <div style="width: 160px; height: 2px; border-radius: 9999px; overflow: hidden; background-color: rgba(128, 128, 128, 0.15); position: relative; margin-bottom: 16px;">
+            <div style="position: absolute; top: 0; left: 0; height: 100%; width: 40%; background-color: var(--accent, #2563EB); border-radius: 9999px; animation: splashFallbackSlide 1.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;"></div>
+          </div>
+          <p style="font-size: 13px; color: var(--text-muted, #64748B); margin: 0; font-weight: 400;">
+            Getting things ready…
+          </p>
+        </div>
+      </div>
+      <style>
+        @keyframes splashFallbackSlide {
+          0% { transform: translateX(-100%); }
+          100% { transform: translateX(250%); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          #initial-splash-fallback div[style*="animation: splashFallbackSlide"] {
+            animation: none !important;
+            transform: translateX(75%) !important;
+          }
+        }
+      </style>
+    </div>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
